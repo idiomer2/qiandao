@@ -1,0 +1,5 @@
+PYTHON=/root/.conda/bin/python
+qiandao_home=/root/qiandao
+
+19 8,19 * * * cd $qiandao_home && $PYTHON pupu.py 2>&1 | tee -a logs/pupu.log
+
