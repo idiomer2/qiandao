@@ -263,11 +263,13 @@ class PuPu:
                     if float(condition_amount) <= 45.00:
                         try:
                             feishu.send_markdown(title='朴朴签到', markdown_content=f"[朴朴][{self.phone}]抽中优质券：{rewards[-1]}")
+                            pushme.send_markdown(title='[#朴朴!朴]朴朴签到', markdown_content=f"[朴朴][{self.phone}]抽中优质券：{rewards[-1]}")
                         except Exception as e:
                             print(e)
                 Log('签到成功: ' + ', '.join(rewards))
                 if int(daily_sign_coin) >= 50:
                     feishu.send_markdown(title='朴朴签到', markdown_content=f"[朴朴][{self.phone}]签到优质积分：{daily_sign_coin}积分(≈{round(int(daily_sign_coin)/200,2)}元)")
+                    pushme.send_markdown(title='[#朴朴!朴]朴朴签到', markdown_content=f"[朴朴][{self.phone}]签到优质积分：{daily_sign_coin}积分(≈{round(int(daily_sign_coin)/200,2)}元)")
             else:
                 errmsg = result.get('errmsg', '')
                 Log('签到失败[{}]: {}'.format(errcode, errmsg))
@@ -288,7 +290,7 @@ class PuPu:
 
 if __name__ == '__main__':
     cfg = dotenv_values()
-    feishu = Feishu(cfg['FEISHU_WEBHOOK_TOKEN'])
+    feishu, pushme = Feishu(cfg['FEISHU_WEBHOOK_TOKEN']), Pushme(cfg['PUSHME_PUSH_KEY'])
     print('\n'*3 + '='*15 + now() + '='*15)
 
     token_file_path = 'data/pupu.cookie'
