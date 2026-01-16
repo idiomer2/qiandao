@@ -263,13 +263,13 @@ class PuPu:
                     if float(condition_amount) <= 45.00:
                         try:
                             feishu.send_markdown(title='朴朴签到', markdown_content=f"[朴朴][{self.phone}]抽中优质券：{rewards[-1]}")
-                            pushme.send_markdown(title='[#朴朴!朴]朴朴签到', markdown_content=f"[朴朴][{self.phone}]抽中优质券：{rewards[-1]}")
+                            pushme.send_markdown(title='[#签到!签]朴朴签到', markdown_content=f"[朴朴][{self.phone}]抽中优质券：{rewards[-1]}")
                         except Exception as e:
                             print(e)
                 Log('签到成功: ' + ', '.join(rewards))
                 if int(daily_sign_coin) >= 50:
                     feishu.send_markdown(title='朴朴签到', markdown_content=f"[朴朴][{self.phone}]签到优质积分：{daily_sign_coin}积分(≈{round(int(daily_sign_coin)/200,2)}元)")
-                    pushme.send_markdown(title='[#朴朴!朴]朴朴签到', markdown_content=f"[朴朴][{self.phone}]签到优质积分：{daily_sign_coin}积分(≈{round(int(daily_sign_coin)/200,2)}元)")
+                    pushme.send_markdown(title='[#签到!签]朴朴签到', markdown_content=f"[朴朴][{self.phone}]签到优质积分：{daily_sign_coin}积分(≈{round(int(daily_sign_coin)/200,2)}元)")
             else:
                 errmsg = result.get('errmsg', '')
                 Log('签到失败[{}]: {}'.format(errcode, errmsg))
